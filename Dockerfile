@@ -1,4 +1,4 @@
-FROM dunglas/frankenphp:1.14-php8-alpine AS builder
+FROM FROM php:8-fpm-alpine AS builder
 
 # SQLite Directory Setup
 RUN set -eux; \
