@@ -1,10 +1,8 @@
-#FROM php:8.3-fpm-alpine AS mw-base
 FROM alpine AS builder
 
 # SQLite Directory Setup
 RUN set -eux; \
-	mkdir -p /var/www/data; \
-	chown -R www-data:www-data /var/www/data
+	mkdir -p /var/www/data;
 
 # Version
 ENV MEDIAWIKI_MAJOR_VERSION=1.43
