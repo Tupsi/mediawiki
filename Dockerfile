@@ -33,21 +33,15 @@ RUN set -eux; \
 	gpg --batch --verify mediawiki.tar.gz.sig mediawiki.tar.gz; \
 	tar -x --strip-components=1 -f mediawiki.tar.gz; \
 	gpgconf --kill all; \
-	rm -rf "$GNUPGHOME" mediawiki.tar.gz.sig mediawiki.tar.gz; \
-	chown -R www-data:www-data extensions skins cache images; \
-	apk del --no-network .fetch-deps
+	rm -rf "$GNUPGHOME" mediawiki.tar.gz.sig mediawiki.tar.gz;
 
 RUN mkdir -p /tmp/extensions /tmp/skins \
-	&& apk update \
-	&& apk add git \
+	&& apk update && apk add --no-cache zip unzip git \
 	&& git clone -b ${MEDIAWIKI_BRANCH} --single-branch https://gerrit.wikimedia.org/r/mediawiki/extensions/Disambiguator /tmp/extensions/Disambiguator \
 	&& git clone -b ${MEDIAWIKI_BRANCH} --single-branch https://gerrit.wikimedia.org/r/mediawiki/extensions/NoTitle /tmp/extensions/NoTitle \
 	&& git clone https://github.com/StarCitizenTools/mediawiki-skins-Citizen.git /tmp/skins/Citizen
 
 COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
-USER root
-RUN apk update && apk add --no-cache zip unzip git
-WORKDIR /var/www/html
 RUN cp -r /tmp/extensions/. /var/www/html/extensions/ \
  && cp -r /tmp/skins/Citizen /var/www/html/skins/Citizen/
 COPY composer.json /var/www/html/composer.local.json
