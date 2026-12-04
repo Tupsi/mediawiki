@@ -40,7 +40,7 @@ RUN cp -r /tmp/extensions/. /var/www/html/extensions/ \
  && cp -r /tmp/skins/Citizen /var/www/html/skins/Citizen/
 COPY composer.json /var/www/html/composer.local.json
 ENV COMPOSER_ALLOW_SUPERUSER=1
-RUN composer update --no-dev --optimize-autoloader
+RUN composer update --no-dev --optimize-autoloader --ignore-platform-reqs
 
 # php with frankenphp
 FROM dunglas/frankenphp:1.14-php8-alpine
