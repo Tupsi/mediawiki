@@ -13,10 +13,7 @@ WORKDIR /var/www/html
 
 # MediaWiki setup
 RUN set -eux; \
-	apk add --no-cache --virtual .fetch-deps \
-		bzip2 \
-		gnupg \
-	; \
+    apk update && apk add --no-cache zip unzip git bzip2 gnupg curl; \
 	curl -fSL "https://releases.wikimedia.org/mediawiki/${MEDIAWIKI_MAJOR_VERSION}/mediawiki-${MEDIAWIKI_VERSION}.tar.gz" -o mediawiki.tar.gz; \
 	curl -fSL "https://releases.wikimedia.org/mediawiki/${MEDIAWIKI_MAJOR_VERSION}/mediawiki-${MEDIAWIKI_VERSION}.tar.gz.sig" -o mediawiki.tar.gz.sig; \
 	export GNUPGHOME="$(mktemp -d)"; \
@@ -34,7 +31,6 @@ RUN set -eux; \
 	rm -rf "$GNUPGHOME" mediawiki.tar.gz.sig mediawiki.tar.gz;
 
 RUN mkdir -p /tmp/extensions /tmp/skins \
-	&& apk update && apk add --no-cache zip unzip git \
 	&& git clone -b ${MEDIAWIKI_BRANCH} --single-branch https://gerrit.wikimedia.org/r/mediawiki/extensions/Disambiguator /tmp/extensions/Disambiguator \
 	&& git clone -b ${MEDIAWIKI_BRANCH} --single-branch https://gerrit.wikimedia.org/r/mediawiki/extensions/NoTitle /tmp/extensions/NoTitle \
 	&& git clone https://github.com/StarCitizenTools/mediawiki-skins-Citizen.git /tmp/skins/Citizen
