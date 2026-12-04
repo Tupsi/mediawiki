@@ -48,8 +48,8 @@ COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
 USER root
 RUN apk update && apk add --no-cache zip unzip git
 WORKDIR /var/www/html
-COPY /tmp/extensions /var/www/html/extensions/
-COPY /tmp/skins/Citizen /var/www/html/skins/Citizen/
+RUN cp -r /tmp/extensions/. /var/www/html/extensions/ \
+ && cp -r /tmp/skins/Citizen /var/www/html/skins/Citizen/
 COPY composer.json /var/www/html/composer.local.json
 ENV COMPOSER_ALLOW_SUPERUSER=1
 RUN composer update --no-dev --optimize-autoloader
