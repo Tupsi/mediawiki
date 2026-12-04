@@ -1,4 +1,4 @@
-FROM FROM php:8-fpm-alpine AS builder
+FROM php:8-fpm-alpine AS builder
 
 # SQLite Directory Setup
 RUN set -eux; \
