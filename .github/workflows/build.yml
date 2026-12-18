@@ -1,4 +1,4 @@
-name: Build MediaWiki with Plugins
+name: Build MediaWiki with Extensions
 
 on:
   release:
@@ -9,7 +9,7 @@ on:
       - main
       - dev
     paths:
-      - 'Dockerfile.withUpstream'
+      - 'Dockerfile'
       - 'composer.json'
       - 'web/Caddyfile'
 
