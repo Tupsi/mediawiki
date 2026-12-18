@@ -73,4 +73,6 @@ jobs:
           labels: |
             org.opencontainers.image.description=MediaWiki ${{ steps.get_version.outputs.mw_version }} with FrankenPHP, Citizen skin and Mermaid, NoTitle, Disambiguator extensions
             org.opencontainers.image.vendor=Tupsi
+            org.opencontainers.image.title=MediaWiki
+            org.opencontainers.image.source=https://github.com/Tupsi/mediawiki
           #labels: ${{ steps.meta.outputs.labels }}
