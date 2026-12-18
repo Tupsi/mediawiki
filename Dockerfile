@@ -47,3 +47,4 @@ COPY ./web/Caddyfile /etc/frankenphp/Caddyfile
 RUN frankenphp fmt --overwrite /etc/frankenphp/Caddyfile
 COPY --chown=www-data:www-data --from=builder /var/www/html/ /app/public/
 USER www-data
+LABEL org.opencontainers.image.description MediaWiki with extensions Disambiguator, NoTitle and Citizen Skin running with FrankenPHP
